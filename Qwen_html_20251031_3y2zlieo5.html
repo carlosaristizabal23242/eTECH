@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tienda Tech - Compra de Electrónicos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>💻 Tienda Tech</h1>
+    <div id="cart-icon" onclick="toggleCart()">🛒 (<span id="cart-count">0</span>)</div>
+  </header>
+
+  <main>
+    <section class="products">
+      <h2>Productos Destacados</h2>
+
+      <div class="product" data-id="1" data-name="Laptop Gamer X1" data-price="1200">
+        <h3>Laptop Gamer X1</h3>
+        <p>Procesador i7, 16GB RAM, RTX 4060, SSD 1TB</p>
+        <p class="price">$1,200</p>
+        <button onclick="addToCart(1, 'Laptop Gamer X1', 1200)">Agregar al carrito</button>
+      </div>
+
+      <div class="product" data-id="2" data-name="PC Escritorio Pro" data-price="950">
+        <h3>PC Escritorio Pro</h3>
+        <p>Ryzen 7, 32GB RAM, SSD 2TB, GTX 1660</p>
+        <p class="price">$950</p>
+        <button onclick="addToCart(2, 'PC Escritorio Pro', 950)">Agregar al carrito</button>
+      </div>
+
+      <div class="product" data-id="3" data-name="Monitor 27\" 4K" data-price="350">
+        <h3>Monitor 27" 4K</h3>
+        <p>Resolución 4K, 144Hz, HDR, IPS</p>
+        <p class="price">$350</p>
+        <button onclick="addToCart(3, 'Monitor 27\" 4K', 350)">Agregar al carrito</button>
+      </div>
+
+      <div class="product" data-id="4" data-name="Teclado Mecánico RGB" data-price="80">
+        <h3>Teclado Mecánico RGB</h3>
+        <p>Switches azules, retroiluminación personalizable</p>
+        <p class="price">$80</p>
+        <button onclick="addToCart(4, 'Teclado Mecánico RGB', 80)">Agregar al carrito</button>
+      </div>
+    </section>
+
+    <!-- Carrito de compras (oculto por defecto) -->
+    <div id="cart" class="cart hidden">
+      <h2>🛒 Tu Carrito</h2>
+      <div id="cart-items"></div>
+      <p class="total">Total: $<span id="total">0</span></p>
+      <button id="checkout-btn" onclick="checkout()">Pagar Ahora</button>
+      <button onclick="toggleCart()">Cerrar</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
